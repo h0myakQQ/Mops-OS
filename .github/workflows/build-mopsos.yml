@@ -1,0 +1,39 @@
+name: Build MopsOS ISO
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Get project files
+        uses: actions/checkout@v4
+      - name: Show available disk space
+        run: df -h
+      - name: Build Debian Live ISO
+        run: |
+          mkdir -p "$RUNNER_TEMP/mopsos"
+          docker run --rm --privileged \
+            -v "$GITHUB_WORKSPACE/distro:/src:ro" \
+            -v "$RUNNER_TEMP/mopsos:/build" \
+            -e MOPS_BUILD_DIR=/build/work \
+            debian:trixie sh -ec '
+              export DEBIAN_FRONTEND=noninteractive
+              apt-get update
+              apt-get install -y --no-install-recommends ca-certificates live-build debootstrap xorriso squashfs-tools grub-pc-bin grub-efi-amd64-bin mtools dosfstools
+              sh /src/build.sh
+            '
+          ls -lh "$RUNNER_TEMP/mopsos/work/"*.iso
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: MopsOS-NVIDIA
+          path: ${{ runner.temp }}/mopsos/work/*.iso
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
