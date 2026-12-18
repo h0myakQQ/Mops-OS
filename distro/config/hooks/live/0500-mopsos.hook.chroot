@@ -33,7 +33,7 @@ found=0
 for kernel in /boot/vmlinuz-*; do
     [ -f "$kernel" ] || continue
     version=${kernel##*/vmlinuz-}
-    if modinfo -k "$version" nvidia >/dev/null 2>&1; then
+    if modinfo -k "$version" nvidia-current >/dev/null 2>&1 || modinfo -k "$version" nvidia >/dev/null 2>&1; then
         found=1
     else
         echo "NVIDIA module missing for kernel $version" >&2
