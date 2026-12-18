@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+marker="${XDG_CONFIG_HOME:-$HOME/.config}/mopsos/wallpaper-set"
+[ ! -e "$marker" ] || exit 0
+for attempt in 1 2 3 4 5 6 7 8 9 10; do
+    properties=$(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep '/last-image$' || true)
+    if [ -n "$properties" ]; then
+        printf '%s\n' "$properties" | while IFS= read -r property; do
+            xfconf-query -c xfce4-desktop -p "$property" -s /usr/share/mopsos/wallpaper.png || exit 1
+        done
+        mkdir -p "$(dirname "$marker")"
+        touch "$marker"
+        exit 0
+    fi
+    sleep 2
+done

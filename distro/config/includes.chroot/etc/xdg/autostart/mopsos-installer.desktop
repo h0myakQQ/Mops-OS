@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=MopsOS Installer
+Exec=/usr/local/bin/mopsos-install
+Terminal=false
+X-GNOME-Autostart-enabled=true
+OnlyShowIn=XFCE;

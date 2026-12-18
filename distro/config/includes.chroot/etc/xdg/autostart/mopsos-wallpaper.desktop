@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=MopsOS Wallpaper
+Exec=/usr/local/bin/mopsos-wallpaper
+OnlyShowIn=XFCE;
+Terminal=false

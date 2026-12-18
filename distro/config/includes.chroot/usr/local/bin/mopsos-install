@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+# The same desktop is copied by the installer; never auto-run on the installed OS.
+if ! grep -qw boot=live /proc/cmdline; then
+    exit 0
+fi
+sleep 3
+exec pkexec env DISPLAY="${DISPLAY:-:0}" XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}" /usr/bin/calamares

@@ -1,0 +1,43 @@
+Window.SetBackgroundTopColor(0.025, 0.035, 0.055);
+Window.SetBackgroundBottomColor(0.025, 0.035, 0.055);
+logo = Image("logo.png");
+scale = Math.Min(Window.GetWidth() * 0.48 / logo.GetWidth(), Window.GetHeight() * 0.60 / logo.GetHeight());
+logo = logo.Scale(logo.GetWidth() * scale, logo.GetHeight() * scale);
+sprite = Sprite(logo);
+sprite.SetX((Window.GetWidth() - logo.GetWidth()) / 2);
+sprite.SetY((Window.GetHeight() - logo.GetHeight()) / 2);
+
+dialog_text = Sprite();
+dialog_entry = Sprite();
+dialog_text.SetZ(10);
+dialog_entry.SetZ(10);
+fun show_prompt(prompt, entry)
+{
+    text = Image.Text(prompt, 1, 1, 1);
+    dialog_text.SetImage(text);
+    dialog_text.SetX((Window.GetWidth() - text.GetWidth()) / 2);
+    dialog_text.SetY(Window.GetHeight() * 0.83);
+    line = Image.Text(entry, 1, 1, 1);
+    dialog_entry.SetImage(line);
+    dialog_entry.SetX((Window.GetWidth() - line.GetWidth()) / 2);
+    dialog_entry.SetY(Window.GetHeight() * 0.88);
+    dialog_text.SetOpacity(1);
+    dialog_entry.SetOpacity(1);
+}
+fun password_prompt(prompt, bullets)
+{
+    local.hidden = "";
+    for (local.i = 0; local.i < bullets; local.i++)
+        local.hidden += "*";
+    show_prompt(prompt, local.hidden);
+}
+fun question_prompt(prompt, entry) { show_prompt(prompt, entry); }
+fun normal_screen()
+{
+    dialog_text.SetOpacity(0);
+    dialog_entry.SetOpacity(0);
+}
+normal_screen();
+Plymouth.SetDisplayPasswordFunction(password_prompt);
+Plymouth.SetDisplayQuestionFunction(question_prompt);
+Plymouth.SetDisplayNormalFunction(normal_screen);

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=PolicyKit Authentication Agent
+Exec=/usr/bin/lxqt-policykit-agent
+OnlyShowIn=XFCE;LXQt;
+Terminal=false

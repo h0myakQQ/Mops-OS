@@ -1,0 +1,44 @@
+#!/bin/sh
+set -eu
+
+test -f /etc/calamares/settings.conf
+grep -Eq '^branding:' /etc/calamares/settings.conf
+sed -i 's/^branding:.*/branding: mopsos/' /etc/calamares/settings.conf
+mkdir -p /etc/calamares/branding/mopsos
+test -s /usr/share/mopsos/wallpaper.png
+test -s /usr/share/mopsos/splash.png
+cp /usr/share/mopsos/branding.desc /usr/share/mopsos/logo.png /etc/calamares/branding/mopsos/
+cp /usr/share/mopsos/splash.png /usr/share/plymouth/themes/mopsos/logo.png
+plymouth-set-default-theme mopsos
+chmod 755 /usr/local/bin/mopsos-install
+chmod 755 /usr/local/bin/mopsos-wallpaper
+# The MopsOS launcher replaces the Debian desktop shortcut.
+rm -f /etc/xdg/autostart/calamares-desktop-icon.desktop \
+    /usr/share/applications/calamares-install-debian.desktop
+
+# Keep Debian's underlying os-release intact for package management.
+rm -f /etc/os-release
+cat > /etc/os-release <<'EOF'
+NAME="MopsOS"
+PRETTY_NAME="MopsOS 1.0 Preview (Debian 13)"
+ID=mopsos
+ID_LIKE=debian
+VERSION="1.0 Preview"
+VERSION_ID="1.0"
+VERSION_CODENAME=trixie
+EOF
+
+# A missing module would leave the NVIDIA edition without its driver.
+found=0
+for kernel in /boot/vmlinuz-*; do
+    [ -f "$kernel" ] || continue
+    version=${kernel##*/vmlinuz-}
+    if modinfo -k "$version" nvidia >/dev/null 2>&1; then
+        found=1
+    else
+        echo "NVIDIA module missing for kernel $version" >&2
+        exit 1
+    fi
+done
+[ "$found" -eq 1 ]
+update-initramfs -u -k all

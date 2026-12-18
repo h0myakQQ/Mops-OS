@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install MopsOS
+Name[ru]=Установить MopsOS
+Comment=Install MopsOS to your computer
+Exec=/usr/local/bin/mopsos-install
+Icon=/usr/share/mopsos/logo.png
+Terminal=false
+Categories=System;

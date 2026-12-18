@@ -1,0 +1,27 @@
+---
+componentName: mopsos
+welcomeStyleCalamares: false
+windowPlacement: center
+windowSize: 900px,580px
+sidebar: widget
+navigation: widget
+strings:
+  productName: "MopsOS"
+  shortProductName: "MopsOS"
+  version: "1.0 Preview"
+  shortVersion: "1.0"
+  versionedName: "MopsOS 1.0 Preview"
+  shortVersionedName: "MopsOS 1.0"
+  bootloaderEntryName: "MopsOS"
+  productUrl: ""
+  supportUrl: ""
+  knownIssuesUrl: ""
+  releaseNotesUrl: ""
+  donateUrl: ""
+images:
+  productIcon: "logo.png"
+  productLogo: "logo.png"
+style:
+  sidebarBackground: "#101a32"
+  sidebarText: "#dce9ff"
+  sidebarTextSelect: "#35d9db"
